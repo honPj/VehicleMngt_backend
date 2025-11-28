@@ -1,0 +1,295 @@
+# Base URL
+@baseUrl = http://localhost:3000/api/
+
+
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "first_name": "Peter",
+  "last_name": "Admin",
+  "email": "admin@example.com",
+  "password": "AdminPassword123",
+  "role": "admin"
+}
+
+
+POST http://localhost:3000/auth/register
+Content-Type: application/json
+
+{
+  "first_name": "Peter",
+  "last_name": "PJ",
+  "email": "Muturi@example.com",
+  "password": "password123"
+}
+###
+
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+{
+  "email": "peterpj018@gmail.com",
+  "password": "123456"
+}
+
+### Admin Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+
+
+{
+  "email": "peterpj018@gmail.com",
+  "password": "123456"
+}
+
+
+
+
+### Admin Login
+POST http://localhost:3000/auth/login
+Content-Type: application/json
+Authorization: bear "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VyX2lkIjozMDExLCJyb2xlIjoidXNlciIsImlhdCI6MTc2NDA1ODc4MSwiZXhwIjoxNzY0MDYwNTgxfQ.d76lX8xbnovTdaQe32A8IVgQJD1jEjQGqqwuPl09uRU"
+
+{
+ "email": "Muturi@example.com",
+  "password": "password123"
+}
+
+### user login
+POST http://localhost:3000/api/auth/login
+Content-Type: application/json
+
+{
+ "email": "denis@gmail.com",
+  "password": "password123"
+}
+
+### GET USER BY ID
+
+GET {{baseUrl}}User
+
+### Create new user
+
+POST {{baseUrl}}User
+Content-Type: application/json
+
+{
+  "first_name": "Pete",
+  "last_name": "Kama",
+  "email": "pj@example.com",
+  "contact_phone": "0721001100",
+  "address": "Nakuru, Kenya",
+  "password": "1234567"
+}
+
+###update by id
+PUT {{baseUrl}}User/2
+Content-Type: application/json
+
+{
+  "first_name": "Kelvin",
+  "last_name": "Koech",
+  "email": "Kelvin@example.com",
+  "contact_phone": "0712345678",
+  "address": "Nanyuki, Kenya",
+  "password": "123456"
+}
+
+### Delete user
+DELETE {{baseUrl}}User/3015
+
+# VEHICLE SPEC ENDPOINTS
+
+### get all VehicleSpecs
+GET {{baseUrl}}VehicleSpecifications
+### GET VehicleSpecs BY ID
+GET {{baseUrl}}VehicleSpecifications/3
+
+### Create new VehicleSpecs
+
+POST {{baseUrl}}VehicleSpecifications
+Content-Type: application/json
+
+{
+  "manufacturer": "Nissan",
+  "model": "Note",
+  "year": "2016",
+  "fuel_type": "Hybrid",
+  "engine_capacity": "1500cc",
+  "transmission": "Automatic",
+  "seating_capacity": "4",
+  "color": "Grey",
+  "features": "4WD, Bluetooth"
+}
+
+###update by id
+PUT {{baseUrl}}VehicleSpecifications/2
+Content-Type: application/json
+
+{
+   "manufacturer": "Toyota",
+  "model": "Landcrusuer prado",
+  "year": "2016",
+  "fuel_type": "Hybrid",
+  "engine_capacity": "2000cc",
+  "transmission": "Automatic",
+  "seating_capacity": "6",
+  "color": "Black",
+  "features": "4WD, Sunroof"
+}
+
+### Delete VehicleSpecs
+DELETE {{baseUrl}}VehicleSpecifications/1
+
+# VEHICLE ENDPOINT
+### get all Vehicles
+GET {{baseUrl}}Vehicles
+### GET Vehicles BY ID
+GET {{baseUrl}}Vehicles/3
+
+### Create new Vehicles
+
+POST {{baseUrl}}Vehicles
+Content-Type: application/json
+
+{
+ "vehicleSpec_id": 3,
+  "rental_rate": 1500.00,
+  "availability": true
+ 
+}
+
+###update by Vehicles id
+PUT {{baseUrl}}Vehicles/3
+Content-Type: application/json
+
+{
+   "vehicleSpec_id": 1,
+  "rental_rate": 4500.00,
+  "availability": true
+}
+
+### Delete Vehicles
+DELETE {{baseUrl}}Vehicles/2
+
+
+# Ticket ENDPOINT
+### get all Ticket
+GET {{baseUrl}}Tickets
+### GET Ticket BY ID
+GET {{baseUrl}}Tickets/3
+
+### Create new Ticket
+
+POST {{baseUrl}}Tickets
+Content-Type: application/json
+
+
+ {
+  "user_id": 1,
+  "subject": "Access account",
+  "description": "forgot user name",
+  "status": "Closed"
+}
+
+ 
+
+
+###update by Ticket id
+PUT {{baseUrl}}Tickets/3
+Content-Type: application/json
+
+{
+    "user_id": 1,
+  "subject": "Access account",
+  "description": "forgot user name",
+  "status": "Closed"
+}
+
+### Delete Ticket
+DELETE {{baseUrl}}Tickets/2
+
+# BOOKING
+### get all Bookings
+GET {{baseUrl}}Bookings
+### GET Bookings BY ID
+GET {{baseUrl}}Bookings/2
+
+### Create new Bookings
+
+POST {{baseUrl}}Bookings
+Content-Type: application/json
+
+
+{
+  "user_id": 1,
+  "vehicle_id": 2,
+  "location_id": 2,
+  "booking_date": "2025-12-12",
+  "return_date": "2025-12-15",
+  "total_amount": 70
+}
+
+
+ 
+
+
+###update by Bookings id
+PUT {{baseUrl}}Bookings/3
+Content-Type: application/json
+
+{
+  "user_id": 3,
+  "vehicle_id": 3,
+  "location_id": 1,
+  "booking_date": "2025-12-10",
+  "return_date": "2025-12-15",
+  "total_amount": 100
+}
+
+
+### Delete Bookings
+DELETE {{baseUrl}}Bookings/2
+
+
+# Payments
+### get all Payments
+GET {{baseUrl}}Payments
+### GET Payments BY ID
+GET {{baseUrl}}Payments/1
+
+### Create new Payments
+
+POST {{baseUrl}}Payments
+Content-Type: application/json
+
+
+{
+  "booking_id": 1,
+  "amount": 200,
+  "payment_status": "Paid",
+  "payment_date": "2025-12-12",
+  "payment_method": "mpesa",
+  "transaction_id": "7"
+}
+
+ 
+
+
+###update by Payments id
+PUT {{baseUrl}}Payments/1003
+Content-Type: application/json
+
+{
+  "booking_id": 2,
+  "amount": 2000,
+  "payment_status": "Paid",
+  "payment_date": "2025-12-12",
+  "payment_method": "Cash",
+  "transaction_id": "5"
+}
+
+
+### Delete Payments
+DELETE {{baseUrl}}Payments/3
