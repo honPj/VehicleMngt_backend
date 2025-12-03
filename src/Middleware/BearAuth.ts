@@ -14,7 +14,9 @@ export interface AuthenticatedContext extends Context {
   };
 }
 
-// General authentication middleware
+// ===============================================
+// ✅ GENERAL AUTH MIDDLEWARE (Any logged-in user)
+// ===============================================
 export const BearAuth = async (c: Context, next: () => Promise<void>) => {
   const authHeader = c.req.header("Authorization");
 
@@ -26,7 +28,6 @@ export const BearAuth = async (c: Context, next: () => Promise<void>) => {
     const token = authHeader.split(" ")[1];
     const decoded = jwt.verify(token, JWT_SECRET) as any;
 
-    // Attach decoded token to context
     (c as AuthenticatedContext).user = decoded;
 
     await next();
@@ -36,8 +37,13 @@ export const BearAuth = async (c: Context, next: () => Promise<void>) => {
   }
 };
 
-// Admin role middleware
-export const adminRoleAuth = async (c: Context, next: () => Promise<void>) => {
+// ===============================================
+// ✅ ADMIN ROLE MIDDLEWARE (Admins only)
+// ===============================================
+export const adminRoleAuth = async (
+  c: Context,
+  next: () => Promise<void>
+) => {
   const authHeader = c.req.header("Authorization");
 
   if (!authHeader?.startsWith("Bearer ")) {
@@ -53,6 +59,37 @@ export const adminRoleAuth = async (c: Context, next: () => Promise<void>) => {
     }
 
     (c as AuthenticatedContext).user = decoded;
+
+    await next();
+  } catch (err) {
+    console.error("JWT verification error:", err);
+    return c.json({ error: "Invalid token" }, 401);
+  }
+};
+
+// ===============================================
+// ✅ USER ROLE MIDDLEWARE (Users only)
+// ===============================================
+export const userRoleAuth = async (
+  c: Context,
+  next: () => Promise<void>
+) => {
+  const authHeader = c.req.header("Authorization");
+
+  if (!authHeader?.startsWith("Bearer ")) {
+    return c.json({ error: "Unauthorized" }, 401);
+  }
+
+  try {
+    const token = authHeader.split(" ")[1];
+    const decoded = jwt.verify(token, JWT_SECRET) as any;
+
+    if (decoded.role !== "user") {
+      return c.json({ error: "Forbidden: Users only" }, 403);
+    }
+
+    (c as AuthenticatedContext).user = decoded;
+
     await next();
   } catch (err) {
     console.error("JWT verification error:", err);

@@ -11,6 +11,7 @@ import vehicleRoutes from "./VEHICLES/Vehicle.route.js";
 import bookingRoutes from "./Booking/Booking.Route.js";
 import paymentRoutes from "./Payments/Payment.Routes.js";
 import ticketRoutes from "./Ticket/Ticket.route.js";
+import damageReportRoutes from "./DamageReport/DamageReport.Route.js";
 
 import {cors} from 'hono/cors'
 
@@ -71,7 +72,8 @@ app.route("/api/Bookings", bookingRoutes);
 app.route("/api/Payments", paymentRoutes);
 app.route("/api/Tickets", ticketRoutes);
 app.route('/auth', authRoutes)
-
+app.route('/api/DamageReports',
+damageReportRoutes )
 
 const port = Number(process.env.PORT) || 3001; // Changed to 3001 to avoid conflict
 

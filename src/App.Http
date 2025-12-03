@@ -144,8 +144,9 @@ DELETE {{baseUrl}}VehicleSpecifications/1
 
 # VEHICLE ENDPOINT
 ### get all Vehicles
-GET {{baseUrl}}Vehicles
+GET {{baseUrl}}damage-reports
 ### GET Vehicles BY ID
+
 GET {{baseUrl}}Vehicles/3
 
 ### Create new Vehicles
@@ -223,7 +224,7 @@ Content-Type: application/json
 
 
 {
-  "user_id": 1,
+  "user_id": 3021,
   "vehicle_id": 2,
   "location_id": 2,
   "booking_date": "2025-12-12",
@@ -240,7 +241,7 @@ PUT {{baseUrl}}Bookings/3
 Content-Type: application/json
 
 {
-  "user_id": 3,
+  "user_id": 3021,
   "vehicle_id": 3,
   "location_id": 1,
   "booking_date": "2025-12-10",
@@ -293,3 +294,48 @@ Content-Type: application/json
 
 ### Delete Payments
 DELETE {{baseUrl}}Payments/3
+###
+GET http://localhost:3000/api/DamageReports
+
+### GET DamageReports BY ID
+GET {{baseUrl}}DamageReports/1
+
+### Create new DamageReports
+
+POST {{baseUrl}}DamageReports
+Content-Type: application/json
+
+
+{
+  "booking_id": 1012,
+  "vehicle_make": "Toyota",
+  "vehicle_model": "Camry",
+  "damage_type": "Scratch",
+  "damage_location": "Front bumper",
+  "severity_level": "Low",
+  "description": "Minor scratch on left side",
+  "photo_path": "/uploads/damage1.jpg"
+}
+
+ 
+
+
+###update by DamageReports id
+PUT {{baseUrl}}DamageReports/9
+Content-Type: application/json
+
+{
+  "booking_id": 1002,
+  "vehicle_make": "Toyota",
+  "vehicle_model": "Camry",
+  "damage_type": "Scratch",
+  "damage_location": "Front bumper",
+  "severity_level": "Low",
+  "description": "Minor scratch on left side",
+  "photo_path": "/uploads/damage1.jpg"
+}
+
+
+### Delete DamageReports
+DELETE {{baseUrl}}DamageReports/3
+
